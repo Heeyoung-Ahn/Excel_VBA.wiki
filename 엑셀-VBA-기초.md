@@ -15,10 +15,16 @@
 ***
 ## Object(개체)
 * Application, Workbook, Worksheet, Range, Cell, Chart, PivotTable
-* 개체를 선택할 때는 `컬렉션("개체이름")`형식으로 표현
-* 개체와 개체를 구분할 때는 '.'으로 구분
 * 코드 샘플  
   `Application.Workbooks("파일이름").Worksheets("시트이름").Range("영역범위")`
+## 컬렉션(Collections)
+* 같은 종류의 개체의 집합
+* 개체를 참조할 때는 `컬렉션("개체이름")`형식으로 표현
+* 개체와 개체를 구분할 때는 '.'으로 구분
+* 컬렉션에서 특정 개체를 지정하려면 개체 이름이나 인덱스 번호 사용
+* 코드 샘플  
+  `Worksheets(1).PrintOut`  
+  `Worksheets("Sheet2").Name = "RawData"`
 ## Property(속성)
 * OO(개체)의 값을 XX로 하라에서 XX가 속성
 * 개체의 속성값 설정: **`[개체].[속성] = [속성값]`**
@@ -33,6 +39,7 @@
 * 코드 샘플  
   `Cells(1,1).CurrentRegion.ClearContents`  
   `Worksheets("Sheet1").Columns(1).Find(What:="Find Text", LookAt:= xlWhole)`  
+  `Workbooks.Add`
   `Application.Union(Columns(1), Columns(3)).Select`
 ***
 ## 변수(Variable)
