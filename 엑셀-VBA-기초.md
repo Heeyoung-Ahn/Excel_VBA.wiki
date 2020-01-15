@@ -8,7 +8,7 @@
 → 엑셀 매크로: 반복되는 엑셀 작업을 기록하여 해당 작업을 실행할 수 있게 도와주는 엑셀 기능  
 → VBA(Visual Basic for Applicaion): 매크로의 기능을 개발할 때 사용되는 프로그래밍 언어 중 하나  
 → **VBA는 매크로를 만들기 위한 언어이고, 매크로는 VBA로 만들어진 엑셀 기능**
-* VBA 구조: Code > Procedure > Module > Project
+* VBA 구조: Code < Procedure < Module < Project
 * 매크로가 필요한 경우
   * 반복 작업을 자동화할 때
   * 수식으로 처리하기 복잡한 작업의 경우
