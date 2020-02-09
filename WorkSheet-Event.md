@@ -7,8 +7,9 @@ End Sub
 ### WorkSheet BeforeDoubleClick Event
 ~~~vba
 Private Sub WorkSheet_BeforeDoubleClick(ByVal Target As Range, Cancel As Boolean)
+    Cancel = True '더블클릭모드 해제
     If Target.Address = Range("A1").Address Then
-      Call Procedure
+      MsgBox "11"
     End If
 End Sub
 ~~~
