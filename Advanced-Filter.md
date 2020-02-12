@@ -14,5 +14,10 @@ Sub AF()
     rngDB.AdvancedFilter xlFilterCopy, rngCriteria, rngCopy, False
 End Sub
 ~~~
+***
+### 주의할점
+* 같은 행에 작성된 조건은 And, 다른 행에 작성된 조건은 Or
+* 비교연산자 사용 시: <>100, <>불합격, >=90, 와일드카드 사용 가능
+***
 * [코드 샘플1](https://github.com/Heeyoung-Ahn/Excel_VBA/blob/master/sb_AdvancedFilter.bas)
 * [코드 샘플2](https://github.com/Heeyoung-Ahn/Excel_VBA/blob/master/sb_AdvancedFilter2.bas)
