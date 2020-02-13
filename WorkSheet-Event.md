@@ -21,3 +21,12 @@ Private Sub WorkSheet_Change(ByVal Target As Range)
     End If
 End Sub
 ~~~
+~~~vba
+Private Sub Worksheet_SelectionChange(ByVal Target As Range)
+    Dim rngA As Range
+    Set rngA = Range("A2")
+    If Not Intersect(rngA, Target) Is Nothing Then
+        MsgBox "A2셀을 선택했네요."
+    End If
+End Sub
+~~~
