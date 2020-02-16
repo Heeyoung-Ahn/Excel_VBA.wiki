@@ -18,7 +18,7 @@ Next i
 ~~~vba
 With Me.lst1
     .ColumnCount = rs.Fields.Count
-    .ColumnHeads = True
+    .ColumnHeads = False
     .ColumnWidths = "0,100,50,100,50,70,100,0,50"
     .Width = 530
     .TextAlign = fmTextAlignLeft
@@ -33,7 +33,7 @@ End With
 ~~~vba
 With Me.lst1
     .ColumnCount = rs.Fields.Count
-    .ColumnHeads = True
+    .ColumnHeads = False
     .ColumnWidths = "0,100,50,100,50,70,100,0,50"
     .Width = 530
     .TextAlign = fmTextAlignLeft
