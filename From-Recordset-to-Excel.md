@@ -7,7 +7,7 @@ Next i
 ***
 ### 레코드 반환
 * 방법1) Range.CopyFromRecordset Method 사용  
-`Cells(2,1).CopyFromRecordset rs`  
+`Cells(2, 1).CopyFromRecordset rs`  
 * 방법2) RecordSet.GetRows Method 사용  
 `Cells(2, 1).Resize(rs.RecordCount, rs.Fields.Count) = Application.WorksheetFunction.Transpose(rs.GetRows)`  
   * GetRows: 레코드 집합 개체의 여러 레코드를 2차원 배열로 반환(Variant)
