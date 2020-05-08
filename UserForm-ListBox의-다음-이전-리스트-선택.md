@@ -1,3 +1,4 @@
+~~~vba
 Private Sub cmd_pre_Click()
     Dim total_list As Integer
     Dim current_list As Integer
@@ -10,6 +11,8 @@ Private Sub cmd_pre_Click()
         Me.lst1.Selected(Me.lst1.ListCount - 1) = True
     End If
 End Sub
+~~~
+~~~vba
 Private Sub cmd_next_Click()
     Dim total_list As Integer
     Dim current_list As Integer
@@ -25,3 +28,4 @@ Private Sub cmd_next_Click()
         Me.lst1.Selected(0) = True
     End If
 End Sub
+~~~
