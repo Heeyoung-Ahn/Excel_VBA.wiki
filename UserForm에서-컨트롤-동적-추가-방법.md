@@ -2,11 +2,11 @@
 ~~~vba
 Set ctl = me.Controls.Add(ControlClass[, Name, Visible])
 ~~~
-- Name 생략 시  TextBox1 형태로 이름 부여됨
-- Visible  생략 시 True로 설정됨
-- ControlClass
-  - 예: "Forms.TextBox.1"
-- 샘플
+* Name 생략 시  TextBox1 형태로 이름 부여됨
+* Visible  생략 시 True로 설정됨
+* ControlClass
+  * 예: "Forms.TextBox.1"
+* 샘플
 ~~~vba
 Dim txtBox as MSForms.TextBox
 Set txtBox = me.Controls.Add("Forms.TextBox1", "txt_sample")
@@ -16,8 +16,23 @@ With txtBox
   .Width = 30
 End With
 ~~~
-- 동적으로 추가된 컨트롤에 접근하는 방법
+* 동적으로 추가된 컨트롤에 접근하는 방법
+  `Me.Controls("txt_sample")`
+  * Me.txt_sample 방식으로는 접근 불가
+* 컨트롤 삭제 시
+  `Me.Controls.Remove "txt_sample"`
+* 동적으로 추가된 컨트롤에 작업 시
+~~~vba
+Dim obj AS Object
+Dim i As Integer
 
+i = 1
+For Each obj In me.Controls
+  If Left(obj.Name, 3) = "txt" Then
+    obj.Text = Cells(i, 1).Value
+  End If
+Next obj
+~~~
 ***
 ### UserForm에서 컨트롤 동적 추가 샘플코드
 ~~~vba
