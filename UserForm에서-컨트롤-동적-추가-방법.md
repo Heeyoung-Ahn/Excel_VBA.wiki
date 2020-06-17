@@ -34,6 +34,7 @@ For Each obj In me.Controls
 Next obj
 ~~~
 ***
+
 ### 샘플코드
 ~~~vba
 Dim Mycmd As Control
@@ -55,6 +56,8 @@ End Sub
 Private Sub UserForm_AddControl(ByVal Control As MSForms.Control)
     Label1.Caption = "Control was Added."
 End Sub
+~~~
+
 ***
 ### UserForm에서 컨트롤 동적 추가 샘플코드
 ~~~vba
