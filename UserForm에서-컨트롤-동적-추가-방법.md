@@ -34,6 +34,28 @@ For Each obj In me.Controls
 Next obj
 ~~~
 ***
+### 샘플코드
+~~~vba
+Dim Mycmd As Control
+
+Private Sub CommandButton1_Click()
+ 
+    Set Mycmd = Me.Controls.Add("Forms.commandbutton.1")
+    With Mycmd
+        .Left = 18
+        .Top = 150
+        .Width = 175
+        .Height = 20
+        .Name = "cmd_test"
+        .Caption = "This is fun." & Mycmd.Name
+    End With
+ 
+End Sub
+ 
+Private Sub UserForm_AddControl(ByVal Control As MSForms.Control)
+    Label1.Caption = "Control was Added."
+End Sub
+***
 ### UserForm에서 컨트롤 동적 추가 샘플코드
 ~~~vba
 Private Sub UserForm_Initialize()
