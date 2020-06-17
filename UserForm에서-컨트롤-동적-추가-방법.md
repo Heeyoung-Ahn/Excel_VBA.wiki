@@ -1,4 +1,25 @@
-### UserForm에서 컨트롤 동적 추가 방법
+### 기본문법
+~~~vba
+Set ctl = me.Controls.Add(ControlClass[, Name, Visible])
+~~~
+- Name 생략 시  TextBox1 형태로 이름 부여됨
+- Visible  생략 시 True로 설정됨
+- ControlClass
+  - 예: "Forms.TextBox.1"
+- 샘플
+~~~vba
+Dim txtBox as MSForms.TextBox
+Set txtBox = me.Controls.Add("Forms.TextBox1", "txt_sample")
+With txtBox
+  .Top = 20
+  .Left = 20
+  .Width = 30
+End With
+~~~
+- 동적으로 추가된 컨트롤에 접근하는 방법
+
+***
+### UserForm에서 컨트롤 동적 추가 샘플코드
 ~~~vba
 Private Sub UserForm_Initialize()
     Dim 가로줄 As Integer
