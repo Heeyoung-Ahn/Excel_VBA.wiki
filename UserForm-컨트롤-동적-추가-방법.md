@@ -35,7 +35,7 @@ Next obj
 ~~~
 ***
 
-### 샘플코드
+### 샘플코드1
 ~~~vba
 Dim Mycmd As Control
 
@@ -59,69 +59,113 @@ End Sub
 ~~~
 
 ***
-### UserForm에서 컨트롤 동적 추가 샘플코드
+### 샘플코드2
 ~~~vba
 Private Sub UserForm_Initialize()
-    Dim 가로줄 As Integer
-    Dim 세로줄 As Integer
-    Dim 라벨객체 As msforms.Label
-	
-    For 세로줄 = 1 To 31
-        For 가로줄 = 1 To 48
-        Set 라벨객체 = Me.Controls.Add("Forms.Label.1")
-        With 라벨객체
-            .Visible = True
-            .Width = 12
-            .Height = 12
-            .Left = 42 + (12 * (가로줄 - 1))
-            .Top = 500 - (12 * (세로줄 - 1))
-            .Name = "일" & 세로줄 & "시" & 가로줄
-            .Caption = "1"
-        End With
-        Next
-    Next
-End Sub
-Private Sub UserForm_Initialize()
-    Dim 가로줄 As Integer
-    Dim 세로줄 As Integer
-    Dim 라벨객체 As msforms.Label
-    
-    For 세로줄 = 1 To 31
-        For 가로줄 = 0 To 47
-        Set 라벨객체 = Me.Controls.Add("Forms.Label.1", "일" & 세로줄 & "시" & 가로줄, True)
-        With 라벨객체
-            .Visible = True
-            .Width = 12
-            .Height = 12
-            .Left = 51 + (12 * (가로줄 - 1))
-            .Top = 114 + (12 * (세로줄 - 1))
-            .Caption = ""
-            .BorderColor = RGB(0, 0, 0)
-            .BorderStyle = fmBorderStyleSingle
-            .BackColor = RGB(255, 255, 255)
-        End With
-        Next
-    Next
-End Sub
 
-'Multipage 상에 텍스트 라벨을 코드로 추가하고 싶을 수 있다.
-Private Sub UserForm_Initialize()
-    Dim 가로줄 As Integer
-    Dim 세로줄 As Integer
-    Dim 라벨객체 As MSForms.Label
-	
-    For 세로줄 = 1 To 31
-        For 가로줄 = 1 To 48
-        Set 라벨객체 = Me.MultiPage1("TestPage").Add("Forms.Label.1", "일" & 세로줄 & "시" & 가로줄, True)
-        With 라벨객체
-            .Visible = True
-            .Width = 12
-            .Height = 12
-            .Left = 42 + (12 * (가로줄 - 1))
-            .Top = 500 - (12 * (세로줄 - 1))
-            .Caption = "1"
+    Dim txtB As MSForms.TextBox
+    Dim i As Integer, j As Integer, cntC As Integer, cntR As Integer
+    
+    '프레임 높이
+    cntR = 20: cntC = 4
+    If cntR > 17 Then '16개 까지는 기본 설정으로 커버 가능
+        Me.fra2.ScrollHeight = 72 + 16.5 * cntR + 10
+    End If
+    
+    '법인명 넣기
+    For i = 1 To cntR
+        Set txtB = Me.MultiPage1("task_pic").fra2.Add("forms.textbox.1", "txt_co" & i)
+        With txtB
+            .Height = 16.5
+            .Width = 100
+            .Top = 72 + (16.5 * (i - 1))
+            .Left = 12
+            .BorderColor = &HE0E0E0
+            .BorderStyle = fmBorderStyleSingle
+            .TextAlign = fmTextAlignLeft
+            .Font.Name = "맑은고딕"
+            .Font.Bold = False
+            .Font.Size = 9
+            .Locked = True
+            .text = "법인" & i
         End With
-        Next
-    Next
+    Next i
+    
+    '완료일 넣기
+    For i = 1 To cntR: For j = 1 To cntC
+        Set txtB = Me.MultiPage1("task_pic").fra2.Add("forms.textbox.1", "txt_item" & j & "_dt" & i)
+        With txtB
+            .Height = 16.5
+            .Width = 65
+            .Top = 72 + (16.5 * (i - 1))
+            .Left = 112 + (110 * (j - 1))
+            .BorderColor = &HE0E0E0
+            .BorderStyle = fmBorderStyleSingle
+            .TextAlign = fmTextAlignCenter
+            .Font.Name = "맑은고딕"
+            .Font.Bold = False
+            .Font.Size = 9
+            .Locked = True
+            .text = "2020-06-17"
+        End With
+    Next j: Next i
+    
+    '입력자 넣기
+    For i = 1 To cntR: For j = 1 To cntC
+        Set txtB = Me.MultiPage1("task_pic").fra2.Add("forms.textbox.1", "txt_item" & j & "_ur" & i)
+        With txtB
+            .Height = 16.5
+            .Width = 45
+            .Top = 72 + (16.5 * (i - 1))
+            .Left = 177 + (110 * (j - 1))
+            .BorderColor = &HE0E0E0
+            .BorderStyle = fmBorderStyleSingle
+            .TextAlign = fmTextAlignCenter
+            .Font.Name = "맑은고딕"
+            .Font.Bold = False
+            .Font.Size = 9
+            .Locked = True
+            .text = "김복음"
+        End With
+    Next j: Next i
+    
+    '예결산금액 넣기
+    For i = 1 To cntR: For j = 1 To 2
+        Set txtB = Me.MultiPage1("task_pic").fra2.Add("forms.textbox.1", "txt_item" & j & "_amt" & i)
+        With txtB
+            .Height = 16.5
+            .Width = 70
+            .Top = 72 + (16.5 * (i - 1))
+            .Left = 552 + (115 * (j - 1))
+            .BorderColor = &HE0E0E0
+            .BorderStyle = fmBorderStyleSingle
+            .TextAlign = fmTextAlignRight
+            .Font.Name = "맑은고딕"
+            .Font.Bold = False
+            .Font.Size = 9
+            .Locked = True
+            .text = Format("123456", "#,##0원")
+        End With
+    Next j: Next i
+    
+    '예결산건수 넣기
+    For i = 1 To cntR: For j = 1 To cntC
+        Set txtB = Me.MultiPage1("task_pic").fra2.Add("forms.textbox.1", "txt_item" & j & "_cnt" & i)
+        With txtB
+            .Height = 16.5
+            .Width = 45
+            .Top = 72 + (16.5 * (i - 1))
+            .Left = 622 + (115 * (j - 1))
+            .BorderColor = &HE0E0E0
+            .BorderStyle = fmBorderStyleSingle
+            .TextAlign = fmTextAlignCenter
+            .Font.Name = "맑은고딕"
+            .Font.Bold = False
+            .Font.Size = 9
+            .Locked = True
+            .text = Format("1234", "#,##0건")
+        End With
+    Next j: Next i
+    
 End Sub
 ~~~
