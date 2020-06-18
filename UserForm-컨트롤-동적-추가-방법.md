@@ -168,4 +168,7 @@ Private Sub UserForm_Initialize()
     Next j: Next i
     
 End Sub
+Private Sub cmd1_Click()
+    Me.Controls("txt_co1").Text = "법인1수정"
+End Sub
 ~~~
