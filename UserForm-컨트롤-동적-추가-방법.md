@@ -1,6 +1,6 @@
 ### 기본문법
 ~~~vba
-Set ctl = me.Controls.Add(ControlClass[, Name, Visible])
+Set ctl = Me.Controls.Add(ControlClass[, Name, Visible])
 ~~~
 * Name 생략 시  TextBox1 형태로 이름 부여됨
 * Visible  생략 시 True로 설정됨
@@ -9,7 +9,7 @@ Set ctl = me.Controls.Add(ControlClass[, Name, Visible])
 * 샘플
 ~~~vba
 Dim txtBox as MSForms.TextBox
-Set txtBox = me.Controls.Add("Forms.TextBox1", "txt_sample")
+Set txtBox = Me.Controls.Add("Forms.TextBox.1", "txt_sample")
 With txtBox
   .Top = 20
   .Left = 20
