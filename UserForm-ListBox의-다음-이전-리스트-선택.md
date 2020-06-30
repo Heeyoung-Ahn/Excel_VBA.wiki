@@ -22,7 +22,6 @@ Private Sub cmd_next_Click()
     If Me.lst1.ListCount <> 0 Then
         total_list = Me.lst1.ListCount
         current_list = Me.lst1.ListIndex + 1
-        current_list = Me.lst1.ListIndex + 1
         If current_list < total_list Then
             Me.lst1.Selected(Me.lst1.ListIndex + 1) = True
         Else
